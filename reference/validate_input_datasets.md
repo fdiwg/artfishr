@@ -6,9 +6,10 @@ Validate input datasets
 
 ``` r
 validate_input_datasets(
-  active_vessels,
+  active_vessels = NULL,
+  census_typology = NULL,
   effort,
-  effort_source = c("fisher_interview", "boat_counting"),
+  effort_source = c("fisher_interview", "household_interview", "boat_counting"),
   active_days = NULL,
   landings
 )
@@ -19,6 +20,10 @@ validate_input_datasets(
 - active_vessels:
 
   active vessels
+
+- census_typology:
+
+  census typology
 
 - effort:
 

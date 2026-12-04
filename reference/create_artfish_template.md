@@ -7,7 +7,8 @@ specifications.
 
 ``` r
 create_artfish_template(
-  format = c("artfish_A_active_vessels", "artfish_B1_effort", "artfish_B2_effort",
+  format = c("artfish_A1_active_vessels", "artfish_A2_census_typology",
+    "artfish_B1_effort", "artfish_B2_effort", "artfish_B3_effort",
     "artfish_C_active_days", "artfish_D_landings"),
   include_meta = FALSE,
   save_as = NULL

@@ -118,6 +118,7 @@
   : Create an empty artfishr data template
 
 - [`create_active_vessels_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_templates.md)
+  [`create_census_typology_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_templates.md)
   [`create_active_days_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_templates.md)
   [`create_landings_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_templates.md)
   [`create_effort_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_templates.md)
@@ -182,6 +183,9 @@
 
 - [`validate_active_vessels()`](https://fdiwg.github.io/artfishr/reference/validate_active_vessels.md)
   : Validator for active vessels data
+
+- [`validate_census_typology()`](https://fdiwg.github.io/artfishr/reference/validate_census_typology.md)
+  : Validator for census typology data
 
 - [`validate_effort()`](https://fdiwg.github.io/artfishr/reference/validate_effort.md)
   : Validator for effort data

@@ -28,7 +28,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Wrapper functions for creating ArtFishR templates</h1>
-      <small class="dont-index">Source: <a href="https://github.com/fdiwg/artfishr/blob/0.1.20261123/R/artfish_template_creator.R" class="external-link"><code>R/artfish_template_creator.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/fdiwg/artfishr/blob/main/R/artfish_template_creator.R" class="external-link"><code>R/artfish_template_creator.R</code></a></small>
       <div class="d-none name"><code>create_artfish_templates.Rd</code></div>
     </div>
 
@@ -40,12 +40,14 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">create_active_vessels_template</span><span class="op">(</span>include_meta <span class="op">=</span> <span class="cn">FALSE</span>, save_as <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">create_census_typology_template</span><span class="op">(</span>include_meta <span class="op">=</span> <span class="cn">FALSE</span>, save_as <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">create_active_days_template</span><span class="op">(</span>include_meta <span class="op">=</span> <span class="cn">FALSE</span>, save_as <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">create_landings_template</span><span class="op">(</span>include_meta <span class="op">=</span> <span class="cn">FALSE</span>, save_as <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">create_effort_template</span><span class="op">(</span></span>
-<span>  effort_source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"boat_counting"</span>, <span class="st">"fisher_interview"</span><span class="op">)</span>,</span>
+<span>  effort_source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"boat_counting"</span>, <span class="st">"fisher_interview"</span>, <span class="st">"household_interview"</span><span class="op">)</span>,</span>
 <span>  include_meta <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  save_as <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
