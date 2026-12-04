@@ -7,7 +7,7 @@ appropriate column names.
 ## Usage
 
 ``` r
-decode_artfish_schema(json_path, include_meta = FALSE)
+decode_artfish_schema(json_path, include_meta = FALSE, data_type = integer)
 ```
 
 ## Arguments
@@ -20,6 +20,11 @@ decode_artfish_schema(json_path, include_meta = FALSE)
 
   Logical; if TRUE, attaches metadata (e.g. name, title, urn) as
   attributes to each column. Default is FALSE.
+
+- datatype:
+
+  Data type to be used for generating the template (to improved with
+  vrule column_specs)
 
 ## Value
 

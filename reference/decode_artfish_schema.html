@@ -41,7 +41,7 @@ and returns an empty data frame with the appropriate column names.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">decode_artfish_schema</span><span class="op">(</span><span class="va">json_path</span>, include_meta <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">decode_artfish_schema</span><span class="op">(</span><span class="va">json_path</span>, include_meta <span class="op">=</span> <span class="cn">FALSE</span>, data_type <span class="op">=</span> <span class="va">integer</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -54,6 +54,10 @@ and returns an empty data frame with the appropriate column names.</p>
 
 <dt id="arg-include-meta">include_meta<a class="anchor" aria-label="anchor" href="#arg-include-meta"></a></dt>
 <dd><p>Logical; if TRUE, attaches metadata (e.g. name, title, urn) as attributes to each column. Default is FALSE.</p></dd>
+
+
+<dt id="arg-datatype">datatype<a class="anchor" aria-label="anchor" href="#arg-datatype"></a></dt>
+<dd><p>Data type to be used for generating the template (to improved with vrule column_specs)</p></dd>
 
 </dl></div>
     <div class="section level2">
