@@ -10,10 +10,10 @@ decode_artfish_schema <- function(json_path, include_meta = FALSE) {
   if (!file.exists(json_path)) stop("File not found: ", json_path, call. = FALSE)
   
   spec <- jsonlite::read_json(json_path)
-  if (is.null(spec$column_specs) || !is.data.frame(spec$column_specs))
+  if (is.null(spec$column_specs))
     stop("Invalid schema: missing 'column_specs'.", call. = FALSE)
   
-  col_names <- spec$column_specs$name
+  col_names <- sapply(spec$column_specs, function(x){x$name})
   df <- as.data.frame(
     setNames(replicate(length(col_names), character(0), simplify = FALSE), col_names),
     stringsAsFactors = FALSE
@@ -44,7 +44,8 @@ decode_artfish_schema <- function(json_path, include_meta = FALSE) {
 #' @seealso [decode_artfish_schema()]
 #' @export
 create_artfish_template <- function(
-  format = c("artfish_A_active_vessels", "artfish_B1_effort", "artfish_B2_effort",
+  format = c("artfish_A1_active_vessels", "artfish_A2_census_typology",
+             "artfish_B1_effort", "artfish_B2_effort", "artfish_B3_effort",
              "artfish_C_active_days", "artfish_D_landings"),
   include_meta = FALSE,
   save_as = NULL) {
@@ -78,7 +79,15 @@ NULL
 #' @param save_as save_as
 #' @export
 create_active_vessels_template <- function(include_meta = FALSE, save_as = NULL) {
-  create_artfish_template("artfish_A_active_vessels", include_meta = include_meta, save_as = save_as)
+  create_artfish_template("artfish_A1_active_vessels", include_meta = include_meta, save_as = save_as)
+}
+
+#' @rdname create_artfish_templates
+#' @param include_meta include_meta
+#' @param save_as save_as
+#' @export
+create_census_typology_template <- function(include_meta = FALSE, save_as = NULL) {
+  create_artfish_template("artfish_A2_census_typology", include_meta = include_meta, save_as = save_as)
 }
 
 #' @rdname create_artfish_templates
@@ -102,11 +111,12 @@ create_landings_template <- function(include_meta = FALSE, save_as = NULL) {
 #' @param include_meta include_meta
 #' @param save_as save_as
 #' @export
-create_effort_template <- function(effort_source = c("boat_counting", "fisher_interview"),
+create_effort_template <- function(effort_source = c("boat_counting", "fisher_interview", "household_interview"),
                                    include_meta = FALSE, save_as = NULL) {
   effort_source <- match.arg(effort_source)
   format <- switch(effort_source,
                    "boat_counting"   = "artfish_B1_effort",
-                   "fisher_interview" = "artfish_B2_effort")
+                   "fisher_interview" = "artfish_B2_effort",
+                   "household_interview" = "artfish_B3_effort")
   create_artfish_template(format, include_meta = include_meta, save_as = save_as)
 }
