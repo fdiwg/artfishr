@@ -1,12 +1,12 @@
 {
   "name": "cwp_rh_artfish_active_vessels",
-  "urn": "urn:fdi:format:generic:artfish:active_vessels",
+  "urn": "urn:fdi:format:generic:artfish:raising:active_vessels",
   "title": "CWP TG-RH artfish data exchange format - active vessels",
   "column_specs": [
     {
       "name": "year",
       "urn": "urn:fdi:term:year",
-      "required": false,
+      "required": true,
       "rules": [
         {
           "vrule": "year",
@@ -17,13 +17,19 @@
     {
       "name": "month",
       "urn": "urn:fdi:term:month",
-      "required": false,
+      "required": true,
       "rules": []
+    },
+    {
+      "name": "minor_strata",
+      "urn": "urn:fdi:term:minor_strata",
+      "required": true,
+      "rules": []          
     },
     {
       "name": "landing_site",
       "urn": "urn:fdi:term:landing_site",
-      "required": false,
+      "required": true,
       "rules": []          
     },
     {

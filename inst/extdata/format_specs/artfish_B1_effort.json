@@ -1,6 +1,6 @@
 {
   "name": "cwp_rh_artfish_effort_fisher_interview",
-  "urn": "urn:fdi:format:generic:artfish:effort_fisher_interview",
+  "urn": "urn:fdi:format:generic:artfish:effort:fisher_interview",
   "title": "CWP TG-RH artfish data exchange format - effort (survey from fisher' interview)",
   "column_specs": [
     {
@@ -23,6 +23,12 @@
     {
       "name": "day",
       "urn": "urn:fdi:term:day",
+      "required": true,
+      "rules": []
+    },
+    {
+      "name": "minor_strata",
+      "urn": "urn:fdi:term:minor_strata",
       "required": true,
       "rules": []
     },
