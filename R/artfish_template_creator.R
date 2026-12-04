@@ -4,9 +4,10 @@
 #' and returns an empty data frame with the appropriate column names.
 #' @param json_path Path to the JSON specification file.
 #' @param include_meta Logical; if TRUE, attaches metadata (e.g. name, title, urn) as attributes to each column. Default is FALSE.
+#' @param datatype Data type to be used for generating the template (to improved with vrule column_specs)
 #' @return A \code{data.frame} with zero rows and the columns defined in the schema.
 #' @export
-decode_artfish_schema <- function(json_path, include_meta = FALSE) {
+decode_artfish_schema <- function(json_path, include_meta = FALSE, data_type = integer) {
   if (!file.exists(json_path)) stop("File not found: ", json_path, call. = FALSE)
   
   spec <- jsonlite::read_json(json_path)
@@ -15,7 +16,7 @@ decode_artfish_schema <- function(json_path, include_meta = FALSE) {
   
   col_names <- sapply(spec$column_specs, function(x){x$name})
   df <- as.data.frame(
-    setNames(replicate(length(col_names), character(0), simplify = FALSE), col_names),
+    setNames(replicate(length(col_names), data_type(0), simplify = FALSE), col_names),
     stringsAsFactors = FALSE
   )
   
