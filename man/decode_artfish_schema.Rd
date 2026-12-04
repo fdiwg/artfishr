@@ -4,12 +4,14 @@
 \alias{decode_artfish_schema}
 \title{Decode an artfishr JSON schema}
 \usage{
-decode_artfish_schema(json_path, include_meta = FALSE)
+decode_artfish_schema(json_path, include_meta = FALSE, data_type = integer)
 }
 \arguments{
 \item{json_path}{Path to the JSON specification file.}
 
 \item{include_meta}{Logical; if TRUE, attaches metadata (e.g. name, title, urn) as attributes to each column. Default is FALSE.}
+
+\item{datatype}{Data type to be used for generating the template (to improved with vrule column_specs)}
 }
 \value{
 A \code{data.frame} with zero rows and the columns defined in the schema.
