@@ -1,6 +1,6 @@
 Package: artfishr
-Version: 0.1.20261204
-Date: 2026-12-04
+Version: 0.1.20261207
+Date: 2026-12-07
 Title: ArtFish for R
 Authors@R: c(
   person("Johanna", "Herfaut", role = c("aut")),
