@@ -85,50 +85,86 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
     
     observe({
       req(nrow(estimate()) > 0)
-      data_bg(estimate())
-    })
-    
-    # -------------------------------------------------------------------------
-    # UI Selectors
-    # -------------------------------------------------------------------------
-    #time selector UI
-    output$time_selector <- renderUI({
-      sliderInput(
-        ns("time"),
-        label = i18n("OVERVIEW_TIME_SLIDER_LABEL"),
-        min = min(estimate()$date, na.rm = TRUE),
-        max = max(estimate()$date, na.rm = TRUE),
-        value = c(
-          min(estimate()$date, na.rm = TRUE),
-          max(estimate()$date, na.rm = TRUE)
-        ),
-        timeFormat = "%b %Y"
+      dates <- estimate()$date
+      avail_years <- sort(unique(year(dates)), decreasing = T)
+      avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
+      data_bg(
+        estimate() |>
+          dplyr::filter(
+            lubridate::year(date) %in% as.numeric(input$selected_years)
+          )
       )
     })
     
-    #fishing unit UI
-    output$fishing_unit_selector <- renderUI({
+    # -------------------------------------------------------------------------
+    # UI Selector
+    # -------------------------------------------------------------------------
+    #data selector UI
+    output$data_selector <- renderUI({
+      req(estimate())
+      dates <- estimate()$date
       
+      # Extract unique sorted years
+      avail_years <- sort(unique(year(dates)), decreasing = T)
+      avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
+      avail_months <- setNames(1:12, sapply(1:12, function(i){ i18n(sprintf("OVERVIEW_SELECTION_MONTH_%s",i)) })) 
+      
+      # Fishing units
       ref_bg_sp <- estimate() |>
         dplyr::select("fishing_unit","fishing_unit_label") |>
         dplyr::distinct()
+      avail_units <- setNames(ref_bg_sp$fishing_unit, ref_bg_sp$fishing_unit_label)
       
-      choices <- setNames(ref_bg_sp$fishing_unit, ref_bg_sp$fishing_unit_label)
-      
-      shinyWidgets::pickerInput(
-        inputId = ns("fishing_unit"),
-        label   = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_LABEL"),
-        choices = choices,
-        selected = ref_bg_sp$fishing_unit,
-        multiple = TRUE,
-        options = list(
-          `actions-box` = TRUE,
-          `select-all-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_SELECT_ALL"),
-          `deselect-all-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_DESELECT_ALL"),
-          `selected-text-format` = "count > 3",
-          `count-selected-text` = paste0("{0} ",i18n("OVERVIEW_FISHING_UNIT_SELECTOR_SELECTED")),
-          `none-selected-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_NO_SELECTION"),
-          `live-search` = TRUE
+      tagList(
+        fluidRow(
+          column(
+            width = 4,
+            shinyWidgets::pickerInput(
+              inputId = ns("selected_years"),
+              label = i18n("OVERVIEW_SELECTION_YEAR"),
+              choices = avail_years,
+              selected = avail_years_sel,
+              multiple = TRUE,
+              options = pickerOptions(
+                actionsBox = TRUE,
+                liveSearch = TRUE,
+                selectedTextFormat = "count > 3"
+              )
+            )
+          ),
+          column(
+            width = 4,
+            shinyWidgets::pickerInput(
+              inputId = ns("selected_months"),
+              label = i18n("OVERVIEW_SELECTION_MONTH"),
+              choices = avail_months,
+              selected = 1:12,
+              multiple = TRUE,
+              options = pickerOptions(
+                actionsBox = TRUE,
+                selectedTextFormat = "count > 3"
+              )
+            )
+          ),
+          column(
+            width = 4,
+            shinyWidgets::pickerInput(
+              inputId = ns("fishing_unit"),
+              label   = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_LABEL"),
+              choices = avail_units,
+              selected = ref_bg_sp$fishing_unit,
+              multiple = TRUE,
+              options = list(
+                `actions-box` = TRUE,
+                `select-all-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_SELECT_ALL"),
+                `deselect-all-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_DESELECT_ALL"),
+                `selected-text-format` = "count > 3",
+                `count-selected-text` = paste0("{0} ",i18n("OVERVIEW_FISHING_UNIT_SELECTOR_SELECTED")),
+                `none-selected-text` = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_NO_SELECTION"),
+                `live-search` = TRUE
+              )
+            )
+          )
         )
       )
     })
@@ -136,8 +172,8 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
     #UI for selectors (time, fishing_unit)
     output$filter_selectors <- renderUI({
       fluidRow(
-        column(4,uiOutput(ns("time_selector")),offset = 1),
-        column(4,uiOutput(ns("fishing_unit_selector")),offset = 1)
+        column(8,uiOutput(ns("data_selector"))),
+        column(4,tagList(br(), actionButton(ns("apply_selection"), label = i18n("OVERVIEW_SELECTION_FILTER"), icon = icon("fas fa-filter"))))
       )
     })
     
@@ -146,14 +182,14 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
     # -------------------------------------------------------------------------
     
     #Process data based on fishing_unit/time selection
-    observeEvent(c(input$fishing_unit,input$time), {
+    observeEvent(input$apply_selection, {
       
-      req(!is.null(estimate()))
+      req(estimate(), input$selected_years, input$selected_months)
       
-      data<-estimate()|>
-        filter(
-          date >= input$time[1],
-          date <= input$time[2]
+      data <- estimate() |>
+        dplyr::filter(
+          lubridate::year(date) %in% as.numeric(input$selected_years),
+          lubridate::month(date) %in% as.numeric(input$selected_months)
         )
       
       if (length(input$fishing_unit) == 0) {
