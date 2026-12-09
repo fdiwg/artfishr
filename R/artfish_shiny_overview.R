@@ -125,7 +125,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
               choices = avail_years,
               selected = avail_years_sel,
               multiple = TRUE,
-              options = pickerOptions(
+              options = shinyWidgets::pickerOptions(
                 actionsBox = TRUE,
                 liveSearch = TRUE,
                 selectedTextFormat = "count > 3"
@@ -140,7 +140,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
               choices = avail_months,
               selected = 1:12,
               multiple = TRUE,
-              options = pickerOptions(
+              options = shinyWidgets::pickerOptions(
                 actionsBox = TRUE,
                 selectedTextFormat = "count > 3"
               )

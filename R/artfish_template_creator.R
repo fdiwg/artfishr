@@ -4,7 +4,7 @@
 #' and returns an empty data frame with the appropriate column names.
 #' @param json_path Path to the JSON specification file.
 #' @param include_meta Logical; if TRUE, attaches metadata (e.g. name, title, urn) as attributes to each column. Default is FALSE.
-#' @param datatype Data type to be used for generating the template (to improved with vrule column_specs)
+#' @param data_type Data type to be used for generating the template (to improved with vrule column_specs)
 #' @return A \code{data.frame} with zero rows and the columns defined in the schema.
 #' @export
 decode_artfish_schema <- function(json_path, include_meta = FALSE, data_type = integer) {
