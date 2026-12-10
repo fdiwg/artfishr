@@ -22,7 +22,7 @@ Imports:
   DT,
   lubridate,
   vrule,
-  ggplot2,
+  ggplot2 (>= 3.5.0),
   patchwork,
   shiny,
   shiny.i18n,

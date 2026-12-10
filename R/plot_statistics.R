@@ -144,13 +144,14 @@ plot_statistics <- function(data,
     ) +
     
     labs(
-      y = "Mean \u00b1 CI90",
+      y = paste0("Mean \u00b1 ", toupper(sub(paste0("^", prefix, "_(ci[0-9]+)_lower$"), "\\1", ci_lower))),
       x = NULL
     ) +
     
     base_theme +
     ggplot2::theme(
-      legend.position = c(1, 0),
+      legend.position = "inside",
+      legend.position.inside = c(1, 0),
       legend.justification = c(1,0),
       legend.direction = "horizontal" ,
       legend.background =ggplot2::element_rect(fill = "transparent",colour = NA)
