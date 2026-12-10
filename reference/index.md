@@ -96,8 +96,14 @@
 - [`compute_cpue()`](https://fdiwg.github.io/artfishr/reference/compute_cpue.md)
   : Computes CPUE
 
+- [`compute_cpue_per_trip_statistics()`](https://fdiwg.github.io/artfishr/reference/compute_cpue_per_trip_statistics.md)
+  : Compute CPUE per trip descriptive statistics
+
 - [`compute_effort_activity_coefficient()`](https://fdiwg.github.io/artfishr/reference/compute_effort_activity_coefficient.md)
   : Computes effort activity coefficient
+
+- [`compute_effort_activity_coefficient_per_observation_statistics()`](https://fdiwg.github.io/artfishr/reference/compute_effort_activity_coefficient_per_observation_statistics.md)
+  : Compute activity coefficient descriptive statistics
 
 - [`compute_effort_estimate()`](https://fdiwg.github.io/artfishr/reference/compute_effort_estimate.md)
   : Computes nominal effort estimate
@@ -113,6 +119,9 @@
 
 - [`compute_sui()`](https://fdiwg.github.io/artfishr/reference/compute_sui.md)
   : Computes sui
+
+- [`compute_summary_statistics()`](https://fdiwg.github.io/artfishr/reference/compute_summary_statistics.md)
+  : Compute descriptive summary statistics
 
 - [`create_artfish_template()`](https://fdiwg.github.io/artfishr/reference/create_artfish_template.md)
   : Create an empty artfishr data template
