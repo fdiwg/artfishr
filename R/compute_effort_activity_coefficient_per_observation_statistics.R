@@ -32,14 +32,14 @@ compute_effort_activity_coefficient_per_observation_statistics <- function(
   
   if(effort_source == "fisher_interview"){
     effort <- effort |>
-      dplyr::filter(!is.na(effort_fishing_duration))
+      dplyr::filter(!is.na(.data$effort_fishing_duration))
   }
   
   if(effort_source == "boat_counting"){
     
     if(any(is.na(effort$fleet_engagement_max))){
       WARN("Effort data include missing value(s). Removing NAs...")
-      effort <- subset(effort, !is.na(fleet_engagement_max))
+      effort <- effort[!is.na(effort$fleet_engagement_max),]
     }
     
     if(any(effort$fleet_engagement_max < effort$fleet_engagement_number)){
@@ -60,16 +60,16 @@ compute_effort_activity_coefficient_per_observation_statistics <- function(
       effort |>
         dplyr::mutate(
           effort_activity_coefficient_per_observation =
-            effort_fishing_duration /
-            effort_fishing_reference_period
+            .data$effort_fishing_duration /
+            .data$effort_fishing_reference_period
         )
     },
     "boat_counting" = {
       effort |>
         dplyr::mutate(
           effort_activity_coefficient_per_observation =
-            fleet_engagement_number /
-            fleet_engagement_max
+            .data$fleet_engagement_number /
+            .data$fleet_engagement_max
         )
     }
   )

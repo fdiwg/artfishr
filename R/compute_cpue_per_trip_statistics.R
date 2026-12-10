@@ -35,14 +35,14 @@ compute_cpue_per_trip_statistics <- function(
     ) |>
     dplyr::summarise(
       catch_nominal_landed =
-        sum(catch_nominal_landed,
+        sum(.data$catch_nominal_landed,
             na.rm = TRUE),
       .groups = "drop"
     ) |>
     dplyr::mutate(
       catch_cpue_per_trip =
-        catch_nominal_landed /
-        effort_fishing_duration
+        .data$catch_nominal_landed /
+        .data$effort_fishing_duration
     )
   
   out <-cpue_trip |>
