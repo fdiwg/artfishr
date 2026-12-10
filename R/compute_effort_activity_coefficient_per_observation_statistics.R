@@ -54,9 +54,7 @@ compute_effort_activity_coefficient_per_observation_statistics <- function(
     
   }
   
-  strata <- c("year", "month", "fishing_unit")
-  
-  if(!is.null(minor_strata)) strata <- c(strata, minor_strata)
+  strata <- c("year", "month", minor_strata, "fishing_unit")
   
   activity <- switch(
     

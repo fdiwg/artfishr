@@ -129,8 +129,7 @@ compute_effort_estimate_with_FAO_Artfish = function(
         #we first compute the weighted mean of active_days (weighted by number of vessels)
         ad_selection = active_days[active_days$year == year,] #default
         if(effort_source == "boat_counting" & "landing_site" %in% colnames(active_days)){
-          main_strata = c("fishing_unit")
-          if(!is.null(minor_strata)) main_strata = c(main_strata, minor_strata)
+          main_strata = c(minor_strata, "fishing_unit")
           #weighted mean
           join_strata = if(!"landing_site" %in% minor_strata) c(main_strata, "landing_site") else main_strata
           ad_selection = ad_selection |> dplyr::left_join(av_selection, by = join_strata)
@@ -183,8 +182,7 @@ compute_effort_estimate_with_FAO_Artfish = function(
         ad_selection = active_days[active_days$year == as.integer(format(period_date, "%Y")) &
                                    active_days$month == as.integer(format(period_date, "%m")),] #default
         if(effort_source == "boat_counting" & "landing_site" %in% colnames(active_days)){
-          main_strata = c("fishing_unit")
-          if(!is.null(minor_strata)) main_strata = c(main_strata, minor_strata)
+          main_strata = c(minor_strata, "fishing_unit")
           #weighted mean
           join_strata = if(!"landing_site" %in% minor_strata) c(main_strata, "landing_site") else main_strata
           ad_selection = ad_selection |> dplyr::left_join(av_selection, by = join_strata)
@@ -224,8 +222,7 @@ compute_effort_estimate_with_FAO_Artfish = function(
     #in case of boat_counting and the presence of landing site in active_days table
     #we first compute the weighted mean of active_days (weighted by number of vessels)
     if(effort_source == "boat_counting" & "landing_site" %in% colnames(active_days)){
-      main_strata = c("fishing_unit")
-      if(!is.null(minor_strata)) main_strata = c(main_strata, minor_strata)
+      main_strata = c(minor_strata, "fishing_unit")
       #weighted mean
       join_strata = if(!"landing_site" %in% minor_strata) c(main_strata, "landing_site") else main_strata
       active_days = active_days |> dplyr::left_join(active_vessels, by = join_strata)
