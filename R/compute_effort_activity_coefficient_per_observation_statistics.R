@@ -42,6 +42,11 @@ compute_effort_activity_coefficient_per_observation_statistics <- function(
       effort <- effort[!is.na(effort$fleet_engagement_max),]
     }
     
+    if(any(is.na(effort$fleet_engagement_number))){
+      WARN("Effort data include 'fleet_engagement_number' missing value(s). Removing NAs...")
+      effort <- effort[!is.na(effort$fleet_engagement_number),]
+    }
+    
     if(any(effort$fleet_engagement_max < effort$fleet_engagement_number)){
       WARN("Some values for 'fleet_engagement_number' are greater than 'fleet_engagement_max'. Normalizing data...")
       effort[effort$fleet_engagement_max < effort$fleet_engagement_number,"fleet_engagement_number"] <- effort[effort$fleet_engagement_max < effort$fleet_engagement_number,"fleet_engagement_max"]
