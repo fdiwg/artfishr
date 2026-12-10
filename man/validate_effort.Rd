@@ -4,7 +4,10 @@
 \alias{validate_effort}
 \title{Validator for effort data}
 \usage{
-validate_effort(data, effort_source = c("boat_counting", "fisher_interview"))
+validate_effort(
+  data,
+  effort_source = c("boat_counting", "fisher_interview", "household_interview")
+)
 }
 \arguments{
 \item{data}{effort data}

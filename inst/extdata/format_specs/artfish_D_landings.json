@@ -33,6 +33,12 @@
       "rules": []
     },
     {
+      "name": "minor_strata",
+      "urn": "urn:fdi:term:minor_strata",
+      "required": false,
+      "rules": []          
+    },
+    {
       "name": "landing_site",
       "urn": "urn:fdi:term:landing_site",
       "required": true,

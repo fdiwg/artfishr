@@ -143,5 +143,10 @@ compute_report <- function(
   
   if(!is.null(progress_fn)) progress_fn("Success")
   
+  #ensure reference data
+  result$species <- as.character(result$species)
+  result$fishing_unit <- as.character(result$fishing_unit)
+  if(!is.null(minor_strata)) result[,minor_strata] = as.character(result[,minor_strata])
+  
   return(result)
 }

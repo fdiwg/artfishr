@@ -1,6 +1,7 @@
 key,fr
 WELCOME,Bienvenu utilisateur de artfishr!
 WELCOME_PARAGRAPH,Ceci est un exemple de module Shiny multi-langue fourni par la librairie artfishr
+NO_RESULTS,Aucun résultat à afficher
 ACCURACY_TITLE,Précision de l’estimation et uniformité de la stratégie d’échantillonnage
 ACCURACY_TABPANEL_ACCURACY,Précision
 ACCURACY_GLOBAL_BOX_TITLE,Global
@@ -26,8 +27,21 @@ ACCURACY_DAY_LABEL,Jour
 ACCURACY_SAMPLES_LABEL,échantillons
 OVERVIEW_TITLE,Captures et effort totaux
 OVERVIEW_SUBTITLE,Statistiques au niveau national
-OVERVIEW_NO_RELEASE,Aucun indicateur validé disponible pour les estimations Artfish
-OVERVIEW_TIME_SLIDER_LABEL,Période
+OVERVIEW_SELECTION_YEAR,Année
+OVERVIEW_SELECTION_MONTH,Mois
+OVERVIEW_SELECTION_MONTH_1,Janvier
+OVERVIEW_SELECTION_MONTH_2,Février
+OVERVIEW_SELECTION_MONTH_3,Mars
+OVERVIEW_SELECTION_MONTH_4,Avril
+OVERVIEW_SELECTION_MONTH_5,Mai
+OVERVIEW_SELECTION_MONTH_6,Juin
+OVERVIEW_SELECTION_MONTH_7,Juillet
+OVERVIEW_SELECTION_MONTH_8,Août
+OVERVIEW_SELECTION_MONTH_9,Septembre
+OVERVIEW_SELECTION_MONTH_10,Octobre
+OVERVIEW_SELECTION_MONTH_11,Novembre
+OVERVIEW_SELECTION_MONTH_12,Décembre
+OVERVIEW_SELECTION_FILTER,Appliquer la sélection
 OVERVIEW_FISHING_UNIT_SELECTOR_LABEL,Unité de pêche
 OVERVIEW_FISHING_UNIT_SELECTOR_SELECT_ALL,tout sélectionner
 OVERVIEW_FISHING_UNIT_SELECTOR_DESELECT_ALL,tout désélectionner
@@ -62,7 +76,6 @@ OVERVIEW_PLOT_CPUE_GROUP_LABEL,Unité de pêche
 OVERVIEW_PLOT_CPUE_VALUE_LABEL,CPUE (kg/jour)
 FISHING_UNIT_TITLE,Captures et effort
 FISHING_UNIT_SUBTITLE,Détail par unité de pêche
-FISHING_UNIT_NO_RELEASE,Aucun indicateur validé disponible pour les estimations Artfish
 FISHING_UNIT_TIME_SLIDER_LABEL,Période
 FISHING_UNIT_FU_SELECTOR_LABEL,Unité de pêche
 FISHING_UNIT_FU_SELECTOR_SELECT_ALL,tout sélectionner
@@ -106,7 +119,6 @@ FISHING_UNIT_PLOT_CPUE_GROUP_LABEL,Unité de pêche
 FISHING_UNIT_PLOT_CPUE_VALUE_LABEL,CPUE (kg/jour)
 SPECIES_TITLE,Captures et effort
 SPECIES_SUBTITLE,Détail par espèce
-SPECIES_NO_RELEASE,Aucun indicateur validé disponible pour les estimations Artfish
 SPECIES_SPECIES_SELECTOR_LABEL,Espèce
 SPECIES_SPECIES_SELECTOR_PLACEHOLDER,Sélectionner une espèce
 SPECIES_TIME_SLIDER_LABEL,Période

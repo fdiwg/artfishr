@@ -2,6 +2,7 @@ key,es
 TABLE_LANGUAGE,//cdn.datatables.net/plug-ins/1.10.11/i18n/Spanish.json
 WELCOME,¡Bienvenido usuario de artfishr!
 WELCOME_PARAGRAPH,Este es un ejemplo de módulo multilingüe shiny proporcionado por la biblioteca artfishr
+NO_RESULTS,Ningún resultato a mostrar
 ACCURACY_TITLE,Estimar la precisión y la uniformidad de la estrategia de muestreo
 ACCURACY_TABPANEL_ACCURACY,Precisión
 ACCURACY_GLOBAL_BOX_TITLE,Global
@@ -27,8 +28,21 @@ ACCURACY_DAY_LABEL,Día
 ACCURACY_SAMPLES_LABEL,muestras
 OVERVIEW_TITLE,Captura total y esfuerzo
 OVERVIEW_SUBTITLE,Estadísticas a nivel país
-OVERVIEW_NO_RELEASE,No hay indicadores publicados disponibles para las estimaciones Artfish
-OVERVIEW_TIME_SLIDER_LABEL,Periodo
+OVERVIEW_SELECTION_YEAR,Año
+OVERVIEW_SELECTION_MONTH,Mes
+OVERVIEW_SELECTION_MONTH_1,Enero
+OVERVIEW_SELECTION_MONTH_2,Febrero
+OVERVIEW_SELECTION_MONTH_3,Marzo
+OVERVIEW_SELECTION_MONTH_4,Abril
+OVERVIEW_SELECTION_MONTH_5,Mayo
+OVERVIEW_SELECTION_MONTH_6,Junio
+OVERVIEW_SELECTION_MONTH_7,Julio
+OVERVIEW_SELECTION_MONTH_8,Agosto
+OVERVIEW_SELECTION_MONTH_9,Septiembre
+OVERVIEW_SELECTION_MONTH_10,Octubre
+OVERVIEW_SELECTION_MONTH_11,Noviembre
+OVERVIEW_SELECTION_MONTH_12,Diciembre
+OVERVIEW_SELECTION_FILTER,Aplicar selección
 OVERVIEW_FISHING_UNIT_SELECTOR_LABEL,Unidad de pesca
 OVERVIEW_FISHING_UNIT_SELECTOR_SELECT_ALL,seleccionar todo
 OVERVIEW_FISHING_UNIT_SELECTOR_DESELECT_ALL,deseleccionar todo
@@ -63,7 +77,6 @@ OVERVIEW_PLOT_CPUE_GROUP_LABEL,Unidad de pesca
 OVERVIEW_PLOT_CPUE_VALUE_LABEL,CPUE (kg/día)
 FISHING_UNIT_TITLE,Captura y esfuerzo
 FISHING_UNIT_SUBTITLE,Detalle por unidad de pesca
-FISHING_UNIT_NO_RELEASE,No hay indicadores publicados disponibles para las estimaciones Artfish
 FISHING_UNIT_TIME_SLIDER_LABEL,Periodo
 FISHING_UNIT_FU_SELECTOR_LABEL,Unidad de pesca
 FISHING_UNIT_FU_SELECTOR_SELECT_ALL,seleccionar todo
@@ -107,7 +120,6 @@ FISHING_UNIT_PLOT_CPUE_GROUP_LABEL,Unidad de pesca
 FISHING_UNIT_PLOT_CPUE_VALUE_LABEL,CPUE (kg/día)
 SPECIES_TITLE,Captura y esfuerzo
 SPECIES_SUBTITLE,Detalle por especie
-SPECIES_NO_RELEASE,No hay indicadores publicados disponibles para las estimaciones Artfish
 SPECIES_SPECIES_SELECTOR_LABEL,Especie
 SPECIES_SPECIES_SELECTOR_PLACEHOLDER,Selecciona una especie
 SPECIES_TIME_SLIDER_LABEL,Periodo

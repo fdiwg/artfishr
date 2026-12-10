@@ -85,21 +85,7 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
       req(estimate())
       sum(estimate()$total_value, na.rm = TRUE) > 0
     }) 
-    
-    # -------------------------------------------------------------------------
-    # Case if no data to display
-    # -------------------------------------------------------------------------
-    #UI to indicate if there is no release
-    output$no_release<-renderUI({
-      div(
-        if(nrow(estimate())>0){
-          NULL
-        }else{
-          p(i18n("FISHING_UNIT_NO_RELEASE"))
-        }
-      )
-    })
-    
+
     observe({
       req(nrow(estimate()) > 0)
       data_bg(estimate())
@@ -195,11 +181,10 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
         "trade_value",
         "catch_cpue"
       )
-      if(effort_source() == "boat_counting"){
+      if(effort_source() %in% c("boat_counting","household_interview")){
         #no effort_total_fishing_duration
         selection_cols = selection_cols[selection_cols != "effort_total_fishing_duration"]
       }
-      
       selection <- selection[, selection_cols]
       
       data_bg(selection)
@@ -216,6 +201,9 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
         ungroup()
       
       data_effort_cols = c("date","fishing_unit","fishing_unit_label","effort_nominal","fleet_engagement_number","effort_activity_coefficient","effort_total_fishing_duration")
+      if(effort_source() %in% c("boat_counting","household_interview")){
+        data_effort_cols = data_effort_cols[data_effort_cols != "effort_total_fishing_duration"]
+      }
       data_effort <- data|>
         dplyr::select(dplyr::any_of(data_effort_cols)) |>
         dplyr::distinct() |>
@@ -428,20 +416,23 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
     
     #main UI
     output$main <- renderUI({
-      tagList(
-        fluidRow(
-          column(
-            width = 12, style = "margin:12px;",
-            if(!is.null(opts$refresh_ui)){ tags$div(opts$refresh_ui, style = "float:right;") },
-            tags$h2(i18n("FISHING_UNIT_TITLE")),
-            tags$h3(class = "text-muted", i18n("FISHING_UNIT_SUBTITLE"))
-          )
-        ),
-        uiOutput(ns("no_release")),
-        uiOutput(ns("filter_selectors")),
-        uiOutput(ns("indicators")),
-        uiOutput(ns("results"))
-      )
+      if(!is.null(estimate())){
+        tagList(
+          fluidRow(
+            column(
+              width = 12, style = "margin:12px;",
+              if(!is.null(opts$refresh_ui)){ tags$div(opts$refresh_ui, style = "float:right;") },
+              tags$h2(i18n("FISHING_UNIT_TITLE")),
+              tags$h3(class = "text-muted", i18n("FISHING_UNIT_SUBTITLE"))
+            )
+          ),
+          uiOutput(ns("filter_selectors")),
+          uiOutput(ns("indicators")),
+          uiOutput(ns("results"))
+        )
+      }else{
+        tags$span(i18n("NO_RESULTS"))
+      }
     })
     
   })

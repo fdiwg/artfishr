@@ -40,6 +40,7 @@ export(compute_summary_statistics)
 export(create_active_days_template)
 export(create_active_vessels_template)
 export(create_artfish_template)
+export(create_census_typology_template)
 export(create_effort_template)
 export(create_landings_template)
 export(decode_artfish_schema)
@@ -58,6 +59,7 @@ export(translator)
 export(unif_index)
 export(validate_active_days)
 export(validate_active_vessels)
+export(validate_census_typology)
 export(validate_effort)
 export(validate_input_datasets)
 export(validate_landings)
@@ -70,46 +72,60 @@ import(shiny.i18n)
 import(tibble)
 import(tidyr)
 import(vrule)
-importFrom(DT,DTOutput)
-importFrom(DT,datatable)
-importFrom(DT,formatRound)
-importFrom(DT,renderDT)
-importFrom(bs4Dash,box)
-importFrom(bs4Dash,bs4InfoBox)
-importFrom(bs4Dash,column)
-importFrom(bs4Dash,dashboardBody)
-importFrom(bs4Dash,dashboardBrand)
-importFrom(bs4Dash,dashboardControlbar)
-importFrom(bs4Dash,dashboardHeader)
-importFrom(bs4Dash,dashboardPage)
-importFrom(bs4Dash,dashboardSidebar)
-importFrom(bs4Dash,tabsetPanel)
-importFrom(bs4Dash,valueBox)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,geom_segment)
-importFrom(ggplot2,geom_text)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,labs)
+importFrom(DT,
+  DTOutput,
+  datatable,
+  formatRound,
+  renderDT
+)
+importFrom(bs4Dash,
+  box,
+  bs4InfoBox,
+  column,
+  dashboardBody,
+  dashboardBrand,
+  dashboardControlbar,
+  dashboardHeader,
+  dashboardPage,
+  dashboardSidebar,
+  tabsetPanel,
+  valueBox
+)
+importFrom(ggplot2,
+  aes,
+  geom_line,
+  geom_point,
+  geom_segment,
+  geom_text,
+  ggplot,
+  labs
+)
 importFrom(jsonlite,read_json)
-importFrom(lubridate,hour)
-importFrom(lubridate,isoweek)
-importFrom(lubridate,isoyear)
-importFrom(lubridate,mday)
-importFrom(lubridate,minute)
-importFrom(lubridate,month)
-importFrom(lubridate,quarter)
-importFrom(lubridate,second)
-importFrom(lubridate,wday)
-importFrom(lubridate,week)
-importFrom(lubridate,yday)
-importFrom(lubridate,year)
-importFrom(rlang,.data)
-importFrom(rlang,.env)
-importFrom(shinyWidgets,numericInputIcon)
-importFrom(shinyWidgets,pickerInput)
+importFrom(lubridate,
+  hour,
+  isoweek,
+  isoyear,
+  mday,
+  minute,
+  month,
+  quarter,
+  second,
+  wday,
+  week,
+  yday,
+  year
+)
+importFrom(rlang,
+  .data,
+  .env
+)
+importFrom(shinyWidgets,
+  numericInputIcon,
+  pickerInput
+)
 importFrom(shinycssloaders,withSpinner)
-importFrom(stats,qt)
-importFrom(stats,sd)
-importFrom(stats,setNames)
+importFrom(stats,
+  qt,
+  sd,
+  setNames
+)
