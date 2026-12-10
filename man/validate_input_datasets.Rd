@@ -5,15 +5,18 @@
 \title{Validate input datasets}
 \usage{
 validate_input_datasets(
-  active_vessels,
+  active_vessels = NULL,
+  census_typology = NULL,
   effort,
-  effort_source = c("fisher_interview", "boat_counting"),
+  effort_source = c("fisher_interview", "household_interview", "boat_counting"),
   active_days = NULL,
   landings
 )
 }
 \arguments{
 \item{active_vessels}{active vessels}
+
+\item{census_typology}{census typology}
 
 \item{effort}{effort}
 

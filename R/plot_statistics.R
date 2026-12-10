@@ -45,11 +45,11 @@ plot_statistics <- function(data,
   df$date <- as.Date(sprintf("%04d-%02d-01",df$year,df$month))
   
   df <- df |>
-    dplyr::arrange(year, month) |>
+    dplyr::arrange(.data$year, .data$month) |>
     dplyr::mutate(
       period = factor(
-        format(date, "%m-%Y"),
-        levels = format(date, "%m-%Y")
+        format(.data$date, "%m-%Y"),
+        levels = format(.data$date, "%m-%Y")
       )
     )
   
@@ -68,9 +68,9 @@ plot_statistics <- function(data,
   
   # Base theme
   
-  base_theme <- theme_bw() +
-                theme(
-                  axis.text.x = element_text(
+  base_theme <- ggplot2::theme_bw() +
+                ggplot2::theme(
+                  axis.text.x = ggplot2::element_text(
                     angle = 45,
                     hjust = 1,
                     vjust = 1
@@ -79,9 +79,9 @@ plot_statistics <- function(data,
   
   # Panel 1 : Mean + CI + Median
   
-  p1 <- ggplot(df, aes(x = period)) +
+  p1 <- ggplot(df, aes(x = .data$period)) +
     
-    geom_ribbon(
+    ggplot2::geom_ribbon(
       aes(
         ymin = .data[[ci_lower]],
         ymax = .data[[ci_upper]],
@@ -128,12 +128,12 @@ plot_statistics <- function(data,
       size = 2.3
     ) +
     
-    scale_colour_manual(
+    ggplot2::scale_colour_manual(
       values = c(
         Mean = "black",
         Median = "grey35"
       ),
-      guide = guide_legend(
+      guide = ggplot2::guide_legend(
         override.aes = list(
           linetype = c("solid","22"),
           shape = c(16,17),
@@ -144,16 +144,17 @@ plot_statistics <- function(data,
     ) +
     
     labs(
-      y = "Mean ± CI90",
+      y = paste0("Mean \u00b1 ", toupper(sub(paste0("^", prefix, "_(ci[0-9]+)_lower$"), "\\1", ci_lower))),
       x = NULL
     ) +
     
     base_theme +
-    theme(
-      legend.position = c(1, 0),
+    ggplot2::theme(
+      legend.position = "inside",
+      legend.position.inside = c(1, 0),
       legend.justification = c(1,0),
       legend.direction = "horizontal" ,
-      legend.background =element_rect(fill = "transparent",colour = NA)
+      legend.background =ggplot2::element_rect(fill = "transparent",colour = NA)
     )
   
   # Panel 2 : Boxplot
@@ -163,19 +164,19 @@ plot_statistics <- function(data,
     box_data <- df |>
       
       dplyr::select(
-        period,
-        values = .data[[values_col]]
+        "period",
+        values = dplyr::all_of(values_col)
       ) |>
       
-      tidyr::unnest_longer(values)
+      tidyr::unnest_longer("values")
     
-    p2 <- ggplot(box_data, aes(period, values)) +
+    p2 <- ggplot(box_data, aes(.data$period, .data$values)) +
       
-      geom_boxplot(
+      ggplot2::geom_boxplot(
         fill = "grey85"
       ) +
       
-      stat_summary(
+      ggplot2::stat_summary(
         fun = mean,
         geom = "point",
         shape = 23,
@@ -193,9 +194,9 @@ plot_statistics <- function(data,
     
     p2 <-ggplot(df) +
       
-      geom_boxplot(
+      ggplot2::geom_boxplot(
         aes(
-          x = period,
+          x = .data$period,
           ymin = .data[[min_col]],
           lower = .data[[q25_col]],
           middle = .data[[med_col]],
@@ -208,7 +209,7 @@ plot_statistics <- function(data,
       
       geom_point(
         aes(
-          x = period,
+          x = .data$period,
           y = .data[[mean_col]]
         ),
         shape = 23,
@@ -234,13 +235,13 @@ plot_statistics <- function(data,
   else
     ceiling(ymax / 10) * 10
   
-  p3 <- ggplot(df, aes(period,.data[[rse_col]],group = 1)) +
+  p3 <- ggplot(df, aes(.data$period,.data[[rse_col]],group = 1)) +
     
     geom_line() +
     
     geom_point(size = 2) +
     
-    coord_cartesian(
+    ggplot2::coord_cartesian(
       ylim = c(0, ymax)
     ) +
     
@@ -254,15 +255,15 @@ plot_statistics <- function(data,
   
   if(values_col %in% names(df)){
     
-    p4 <- ggplot(box_data, aes(period,values)) +
+    p4 <- ggplot(box_data, aes(.data$period,.data$values)) +
       
-      geom_violin(
+      ggplot2::geom_violin(
         trim = FALSE,
         fill = "grey90",
         colour = "grey70"
       ) +
       
-      geom_jitter(
+      ggplot2::geom_jitter(
         width = .15,
         alpha = .5,
         colour = "#3A86D4"
