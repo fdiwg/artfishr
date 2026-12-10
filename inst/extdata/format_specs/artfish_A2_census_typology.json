@@ -1,0 +1,48 @@
+{
+  "name": "cwp_rh_artfish_census_typology",
+  "urn": "urn:fdi:format:generic:artfish:raising:census_typology",
+  "title": "CWP TG-RH artfish data exchange format - census typology",
+  "column_specs": [
+    {
+      "name": "year",
+      "urn": "urn:fdi:term:year",
+      "required": true,
+      "rules": [
+        {
+          "vrule": "year",
+      		"args": {}
+        }
+      ]
+    },
+    {
+      "name": "month",
+      "urn": "urn:fdi:term:month",
+      "required": true,
+      "rules": []
+    },
+    {
+      "name": "minor_strata",
+      "urn": "urn:fdi:term:minor_strata",
+      "required": true,
+      "rules": []          
+    },
+    {
+      "name": "settlement",
+      "urn": "urn:fdi:term:settlement",
+      "required": true,
+      "rules": []          
+    },
+    {
+      "name": "household_type",
+      "urn": "urn:fdi:term:household_type",
+      "required": true,
+      "rules": []
+    },
+    {
+      "name": "household_number",
+      "urn": "urn:fdi:term:household_number",
+      "required": true,
+      "rules": []
+    }
+  ]
+}
