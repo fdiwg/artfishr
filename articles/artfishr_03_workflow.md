@@ -216,28 +216,28 @@ Each component of the output can be inspected individually:
 
 head(effort_estimate)
 #> # A tibble: 6 × 11
-#>    year month fishing_unit            minor_stratum effort_sample_size
-#>   <dbl> <dbl> <chr>                           <dbl>              <int>
-#> 1  2025     1 Artisanal 0-6m trap                 1                 20
-#> 2  2025     1 Artisanal 0-6m trap                 2                 19
-#> 3  2025     1 Artisanal 6-12m gillnet             1                 12
-#> 4  2025     1 Artisanal 6-12m gillnet             2                 49
-#> 5  2025     1 Artisanal 6-12m trawl               1                 25
-#> 6  2025     1 Artisanal 6-12m trawl               2                 39
+#>    year month minor_stratum fishing_unit            effort_sample_size
+#>   <dbl> <dbl>         <dbl> <chr>                                <int>
+#> 1  2025     1             1 Artisanal 0-6m trap                     20
+#> 2  2025     1             1 Artisanal 6-12m gillnet                 12
+#> 3  2025     1             1 Artisanal 6-12m trawl                   25
+#> 4  2025     1             2 Artisanal 0-6m trap                     19
+#> 5  2025     1             2 Artisanal 6-12m gillnet                 49
+#> 6  2025     1             2 Artisanal 6-12m trawl                   39
 #> # ℹ 6 more variables: effort_coefficient_variation <dbl>,
 #> #   effort_total_fishing_duration <dbl>, effort_activity_coefficient <dbl>,
 #> #   fleet_engagement_number <dbl>, effort_fishable_duration <int>,
 #> #   effort_nominal <dbl>
 head(catch_estimate_by_species)
 #> # A tibble: 6 × 18
-#>    year month fishing_unit minor_stratum species catch_number effort_sample_size
-#>   <dbl> <dbl> <chr>                <dbl> <chr>          <dbl>              <int>
-#> 1  2025     1 Artisanal 0…             1 Crab             248                 20
-#> 2  2025     1 Artisanal 0…             1 Grouper          485                 20
-#> 3  2025     1 Artisanal 0…             1 Lobster          630                 20
-#> 4  2025     1 Artisanal 0…             1 Parrot…          902                 20
-#> 5  2025     1 Artisanal 0…             1 Snapper          534                 20
-#> 6  2025     1 Artisanal 0…             2 Crab             268                 19
+#>    year month minor_stratum fishing_unit species catch_number effort_sample_size
+#>   <dbl> <dbl>         <dbl> <chr>        <chr>          <dbl>              <int>
+#> 1  2025     1             1 Artisanal 0… Crab             248                 20
+#> 2  2025     1             1 Artisanal 0… Grouper          485                 20
+#> 3  2025     1             1 Artisanal 0… Lobster          630                 20
+#> 4  2025     1             1 Artisanal 0… Parrot…          902                 20
+#> 5  2025     1             1 Artisanal 0… Snapper          534                 20
+#> 6  2025     1             1 Artisanal 6… Grouper          331                 12
 #> # ℹ 11 more variables: effort_coefficient_variation <dbl>,
 #> #   effort_total_fishing_duration <dbl>, catch_sample_size <int>,
 #> #   catch_coefficient_variation <dbl>, catch_cpue <dbl>,
