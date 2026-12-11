@@ -21,9 +21,7 @@ compute_cpue_per_trip_statistics <- function(
                                     keep_values = TRUE
                                     ){
   
-  strata <- c("year","month","fishing_unit")
-  
-  if(!is.null(minor_strata)) strata <- c(strata, minor_strata)
+  strata <- c("year", "month", minor_strata, "fishing_unit")
   
   cpue_trip <- landings |>
     dplyr::group_by_at(
