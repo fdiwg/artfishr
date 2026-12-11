@@ -164,6 +164,12 @@
 - [`logger()`](https://fdiwg.github.io/artfishr/reference/logger.md) :
   util generic logger
 
+- [`plot_statistics()`](https://fdiwg.github.io/artfishr/reference/plot_statistics.md)
+  : Plot descriptive statistics over time
+
+- [`plot_statistics_collection()`](https://fdiwg.github.io/artfishr/reference/plot_statistics_collection.md)
+  : Generate a collection of statistics plots
+
 - [`run_artfish_shiny()`](https://fdiwg.github.io/artfishr/reference/run_artfishr_shiny.md)
   : Runs a Artfishr Shiny application
 
