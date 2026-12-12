@@ -107,7 +107,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
       # Extract unique sorted years
       avail_years <- sort(unique(year(dates)), decreasing = T)
       avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
-      avail_months <- setNames(1:12, sapply(1:12, function(i){ i18n(sprintf("OVERVIEW_SELECTION_MONTH_%s",i)) })) 
+      avail_months <- setNames(1:12, sapply(1:12, function(i){ i18n(sprintf("DATA_SELECTION_MONTH_%s",i)) })) 
       
       # Fishing units
       ref_bg_sp <- estimate() |>
@@ -121,7 +121,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
             width = 3,
             shinyWidgets::pickerInput(
               inputId = ns("selected_years"),
-              label = i18n("OVERVIEW_SELECTION_YEAR"),
+              label = i18n("DATA_SELECTION_YEAR"),
               choices = avail_years,
               selected = avail_years_sel,
               multiple = TRUE,
@@ -136,7 +136,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
             width = 3,
             shinyWidgets::pickerInput(
               inputId = ns("selected_months"),
-              label = i18n("OVERVIEW_SELECTION_MONTH"),
+              label = i18n("DATA_SELECTION_MONTH"),
               choices = avail_months,
               selected = 1:12,
               multiple = TRUE,
@@ -168,7 +168,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
           column(
             width = 3,
             br(),
-            actionButton(ns("apply_selection"), label = i18n("OVERVIEW_SELECTION_FILTER"), icon = icon("fas fa-filter"))
+            actionButton(ns("apply_selection"), label = i18n("DATA_SELECTION_FILTER"), icon = icon("fas fa-filter"))
           )
         )
       )
