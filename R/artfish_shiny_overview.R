@@ -118,7 +118,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
       tagList(
         fluidRow(
           column(
-            width = 4,
+            width = 3,
             shinyWidgets::pickerInput(
               inputId = ns("selected_years"),
               label = i18n("OVERVIEW_SELECTION_YEAR"),
@@ -133,7 +133,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
             )
           ),
           column(
-            width = 4,
+            width = 3,
             shinyWidgets::pickerInput(
               inputId = ns("selected_months"),
               label = i18n("OVERVIEW_SELECTION_MONTH"),
@@ -147,7 +147,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
             )
           ),
           column(
-            width = 4,
+            width = 3,
             shinyWidgets::pickerInput(
               inputId = ns("fishing_unit"),
               label   = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_LABEL"),
@@ -164,16 +164,13 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
                 `live-search` = TRUE
               )
             )
+          ),
+          column(
+            width = 3,
+            br(),
+            actionButton(ns("apply_selection"), label = i18n("OVERVIEW_SELECTION_FILTER"), icon = icon("fas fa-filter"))
           )
         )
-      )
-    })
-    
-    #UI for selectors (time, fishing_unit)
-    output$filter_selectors <- renderUI({
-      fluidRow(
-        column(8,uiOutput(ns("data_selector"))),
-        column(4,tagList(br(), actionButton(ns("apply_selection"), label = i18n("OVERVIEW_SELECTION_FILTER"), icon = icon("fas fa-filter"))))
       )
     })
     
@@ -186,16 +183,16 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
       
       req(estimate(), input$selected_years, input$selected_months)
       
-      data <- estimate() |>
+      selection <- estimate() |>
         dplyr::filter(
           lubridate::year(date) %in% as.numeric(input$selected_years),
           lubridate::month(date) %in% as.numeric(input$selected_months)
         )
       
       if (length(input$fishing_unit) == 0) {
-        selection <- data[0, ]
+        selection <- selection[0, ]
       } else {
-        selection <- data[data$fishing_unit %in% input$fishing_unit,]
+        selection <- selection[selection$fishing_unit %in% input$fishing_unit,]
       }
       
       selection <- selection[, c(
@@ -424,7 +421,7 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
               tags$h3(class = "text-muted", i18n("OVERVIEW_SUBTITLE"))
             )
           ),
-          uiOutput(ns("filter_selectors")),
+          uiOutput(ns("data_selector")),
           uiOutput(ns("indicators")),
           uiOutput(ns("results"))
         )
