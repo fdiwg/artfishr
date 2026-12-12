@@ -93,76 +93,103 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
     # -------------------------------------------------------------------------
     # UI Selectors
     # -------------------------------------------------------------------------
-    #time selector UI
-    output$time_selector <- renderUI({
+    #data selector
+    output$data_selector <- renderUI({
       
-      sliderInput(
-        ns("time"),
-        label = i18n("FISHING_UNIT_TIME_SLIDER_LABEL"),
-        min = min(estimate()$date, na.rm = TRUE),
-        max = max(estimate()$date, na.rm = TRUE),
-        value = c(
-          min(estimate()$date, na.rm = TRUE),
-          max(estimate()$date, na.rm = TRUE)
-        ),
-        timeFormat = "%b %Y"
-      )
+      req(estimate())
+      dates <- estimate()$date
       
-    })
-    
-    #fishing_unit selector UI
-    output$fishing_unit_selector <- renderUI({
+      # Extract unique sorted years
+      avail_years <- sort(unique(year(dates)), decreasing = T)
+      avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
+      avail_months <- setNames(1:12, sapply(1:12, function(i){ i18n(sprintf("OVERVIEW_SELECTION_MONTH_%s",i)) })) 
       
-      ref_bg_sp <- estimate() |> 
-        dplyr::select("fishing_unit","fishing_unit_label") |> 
+      # Fishing units
+      ref_bg_sp <- estimate() |>
+        dplyr::select("fishing_unit","fishing_unit_label") |>
         dplyr::distinct()
-      choices <- setNames(ref_bg_sp$fishing_unit, ref_bg_sp$fishing_unit_label)
-      
-      shinyWidgets::pickerInput(
-        inputId = ns("fishing_unit"),
-        label   = i18n("FISHING_UNIT_FU_SELECTOR_LABEL"),
-        choices = choices,
-        selected = ref_bg_sp$fishing_unit,
-        multiple = TRUE,
-        options = list(
-          `actions-box` = TRUE,
-          `select-all-text` = i18n("FISHING_UNIT_FU_SELECTOR_SELECT_ALL"),
-          `deselect-all-text` = i18n("FISHING_UNIT_FU_SELECTOR_DESELECT_ALL"),
-          `selected-text-format` = "count > 3",
-          `count-selected-text` = paste0("{0} ",i18n("FISHING_UNIT_FU_SELECTOR_SELECTED")),
-          `none-selected-text` = i18n("FISHING_UNIT_FU_SELECTOR_NO_SELECTION"),
-          `live-search` = TRUE
+      avail_units <- setNames(ref_bg_sp$fishing_unit, ref_bg_sp$fishing_unit_label)
+     
+      tagList(
+        fluidRow(
+          column(
+            width = 3,
+            shinyWidgets::pickerInput(
+              inputId = ns("selected_years"),
+              label = i18n("OVERVIEW_SELECTION_YEAR"),
+              choices = avail_years,
+              selected = avail_years_sel,
+              multiple = TRUE,
+              options = shinyWidgets::pickerOptions(
+                actionsBox = TRUE,
+                liveSearch = TRUE,
+                selectedTextFormat = "count > 3"
+              )
+            )
+          ),
+          column(
+            width = 3,
+            shinyWidgets::pickerInput(
+              inputId = ns("selected_months"),
+              label = i18n("OVERVIEW_SELECTION_MONTH"),
+              choices = avail_months,
+              selected = 1:12,
+              multiple = TRUE,
+              options = shinyWidgets::pickerOptions(
+                actionsBox = TRUE,
+                selectedTextFormat = "count > 3"
+              )
+            )
+          ),
+          column(
+            width = 3,
+            shinyWidgets::pickerInput(
+              inputId = ns("fishing_unit"),
+              label   = i18n("OVERVIEW_FISHING_UNIT_SELECTOR_LABEL"),
+              choices = avail_units,
+              selected = ref_bg_sp$fishing_unit,
+              multiple = TRUE,
+              options = list(
+                `actions-box` = TRUE,
+                `select-all-text` = i18n("FISHING_UNIT_FU_SELECTOR_SELECT_ALL"),
+                `deselect-all-text` = i18n("FISHING_UNIT_FU_SELECTOR_DESELECT_ALL"),
+                `selected-text-format` = "count > 3",
+                `count-selected-text` = paste0("{0} ",i18n("FISHING_UNIT_FU_SELECTOR_SELECTED")),
+                `none-selected-text` = i18n("FISHING_UNIT_FU_SELECTOR_NO_SELECTION"),
+                `live-search` = TRUE
+              )
+            )
+          ),
+          column(
+            width = 3,
+            br(),
+            actionButton(ns("apply_selection"), label = i18n("OVERVIEW_SELECTION_FILTER"), icon = icon("fas fa-filter"))
+          )
         )
       )
+      
     })
-    
-    #UI for filter selectors (time, fishing_unit)
-    output$filter_selectors <- renderUI({
-      fluidRow(
-        column(4,uiOutput(ns("time_selector")),offset = 1),
-        column(4,uiOutput(ns("fishing_unit_selector")),offset = 1)
-      )
-    })
+
     
     # -------------------------------------------------------------------------
     # Data filtering
     # -------------------------------------------------------------------------
     
     #Process data and based on fishing_unit/time selection
-    observeEvent(c(input$fishing_unit,input$time), {
+    observeEvent(input$apply_selection, {
       
-      req(!is.null(estimate()))
+      req(estimate(), input$selected_years, input$selected_months)
       
-      data <- estimate()|>
+      selection <- estimate() |>
         dplyr::filter(
-          date >= input$time[1],
-          date <= input$time[2]
+          lubridate::year(date) %in% as.numeric(input$selected_years),
+          lubridate::month(date) %in% as.numeric(input$selected_months)
         )
       
       if (length(input$fishing_unit) == 0) {
-        selection <- data[0, ]
+        selection <- selection[0, ]
       } else {
-        selection <- data[data$fishing_unit %in% input$fishing_unit,]
+        selection <- selection[selection$fishing_unit %in% input$fishing_unit,]
       }
       
       selection_cols = c(
@@ -426,7 +453,7 @@ artfish_shiny_fishing_unit_server <- function(id, lang = NULL, estimate, effort_
               tags$h3(class = "text-muted", i18n("FISHING_UNIT_SUBTITLE"))
             )
           ),
-          uiOutput(ns("filter_selectors")),
+          uiOutput(ns("data_selector")),
           uiOutput(ns("indicators")),
           uiOutput(ns("results"))
         )
