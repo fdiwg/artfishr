@@ -206,7 +206,16 @@ artfish_shiny_species_server <- function(id, lang = NULL, estimate, effort_sourc
         INFO("Select species '%s'", input$species)
         selection <- estimate()[estimate()$species == input$species,]
         data_sp(selection)
-        data_sp_bg(selection)
+        
+        dates <- selection$date
+        avail_years <- sort(unique(year(dates)), decreasing = T)
+        avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
+        data_sp_bg(
+          selection |>
+            dplyr::filter(
+              lubridate::year(date) %in% as.numeric(avail_years_sel)
+            )
+        )
       }
     })
     
@@ -243,7 +252,7 @@ artfish_shiny_species_server <- function(id, lang = NULL, estimate, effort_sourc
     observeEvent(data_sp_bg(),{
       
       req(!is.null(data_sp_bg()))
-      data<-data_sp_bg()
+      data <- data_sp_bg()
       data_effort <- data |>
         dplyr::select("date","fishing_unit","fishing_unit_label","species","species_label","effort_nominal","catch_species_ratio") |>
         dplyr::distinct() |>
@@ -304,6 +313,63 @@ artfish_shiny_species_server <- function(id, lang = NULL, estimate, effort_sourc
           )
         )
       })
+      
+      #donuts and rank chart (no fishing unit selection) 
+      #donut chart with all fishing units
+      fdishinyr::generic_chart_server(
+        id = "donut",
+        lang = lang,
+        df = data,
+        col_date = "date",
+        col_group = "fishing_unit_label",
+        col_value = "catch_nominal_landed",
+        stat = "sum",
+        time_label = "",
+        value_label = "",
+        group_label = "",
+        plot_types = c("donut","pie"),
+        plot_type_default = "donut"
+      )
+      
+      #ranked species chart with selected species highlighted
+      #filter all estimates with filters except the species
+      sp_ranking <- NULL
+      if(!is.null(input$selected_years)){
+        sp_ranking <- estimate() |>
+          dplyr::filter(
+            lubridate::year(date) %in% as.numeric(input$selected_years),
+            lubridate::month(date) %in% as.numeric(input$selected_months)
+          )
+        
+        if (length(input$fishing_unit) == 0) {
+          sp_ranking <- sp_ranking[0, ]
+        } else {
+          sp_ranking <- sp_ranking[sp_ranking$fishing_unit %in% input$fishing_unit,]
+        }
+      }else{
+        dates <- estimate()$date
+        avail_years <- sort(unique(year(dates)), decreasing = T)
+        avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
+        sp_ranking <- estimate() |>
+          dplyr::filter(
+            lubridate::year(date) %in% as.numeric(avail_years_sel),
+          )
+      }
+      
+      fdishinyr::generic_chart_server(
+        id = "rank",
+        lang = lang,
+        df = sp_ranking,
+        col_date = "date",
+        col_group = "species_label",
+        col_value = "catch_nominal_landed",
+        stat = "sum",
+        time_label = "",
+        value_label = "",
+        group_label = "",
+        plot_types = c("rank_sum"),
+        rank_target_id = data$species_label[1]
+      )
       
       # ===== UI Chart box =====
       
@@ -394,61 +460,6 @@ artfish_shiny_species_server <- function(id, lang = NULL, estimate, effort_sourc
       })
       
     })
-    
-    #donuts and rank chart (no fishing unit selection) 
-    observeEvent(data_sp(),{
-      
-      req(!is.null(data_sp()))
-        
-        selection<-data_sp()
-
-        #donut chart with all fishing units
-        fdishinyr::generic_chart_server(
-          id = "donut",
-          lang = lang,
-          df = selection,
-          col_date = "date",
-          col_group = "fishing_unit_label",
-          col_value = "catch_nominal_landed",
-          stat = "sum",
-          time_label = "",
-          value_label = "",
-          group_label = "",
-          plot_types = c("donut","pie"),
-          plot_type_default = "donut"
-        )
-        
-        #ranked species chart with selected species highlighted
-        fdishinyr::generic_chart_server(
-          id = "rank",
-          lang = lang,
-          df = estimate(),
-          col_date = "date",
-          col_group = "species_label",
-          col_value = "catch_nominal_landed",
-          stat = "sum",
-          time_label = "",
-          value_label = "",
-          group_label = "",
-          plot_types = c("rank_sum"),
-          rank_target_id = unique(selection$species_label)
-        )
-      
-    })
-    
-    #Causes the module to break when changing species
-    # observeEvent(data_sp(), {
-    #   req(data_sp())
-    #   
-    #   sel <- data_sp()
-    #   
-    #   if(is.null(input$fishing_unit) || as.integer(input$fishing_unit) == 0){
-    #     data_sp_bg(sel)
-    #   } else {
-    #     data_sp_bg(subset(sel, fishing_unit == input$fishing_unit))
-    #   }
-    # })
-    
     
     #donut chart wrapper
     output$donut_wrapper<-renderUI({

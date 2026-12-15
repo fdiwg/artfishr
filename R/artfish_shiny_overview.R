@@ -83,19 +83,6 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
       sum(estimate()$total_value, na.rm = TRUE) > 0
     }) 
     
-    observe({
-      req(nrow(estimate()) > 0)
-      dates <- estimate()$date
-      avail_years <- sort(unique(year(dates)), decreasing = T)
-      avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
-      data_bg(
-        estimate() |>
-          dplyr::filter(
-            lubridate::year(date) %in% as.numeric(input$selected_years)
-          )
-      )
-    })
-    
     # -------------------------------------------------------------------------
     # UI Selector
     # -------------------------------------------------------------------------
@@ -108,6 +95,13 @@ artfish_shiny_overview_server <- function(id, lang = NULL, estimate, effort_sour
       avail_years <- sort(unique(year(dates)), decreasing = T)
       avail_years_sel <- if(length(avail_years)>5) avail_years[1:5] else avail_years
       avail_months <- setNames(1:12, sapply(1:12, function(i){ i18n(sprintf("DATA_SELECTION_MONTH_%s",i)) })) 
+      
+      data_bg(
+        estimate() |>
+          dplyr::filter(
+            lubridate::year(date) %in% as.numeric(avail_years_sel)
+          )
+      )
       
       # Fishing units
       ref_bg_sp <- estimate() |>
