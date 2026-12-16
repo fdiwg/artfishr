@@ -146,7 +146,7 @@ compute_report <- function(
   #ensure reference data
   result$species <- as.character(result$species)
   result$fishing_unit <- as.character(result$fishing_unit)
-  if(!is.null(minor_strata)) result[,minor_strata] = as.character(result[,minor_strata])
+  if(!is.null(minor_strata)) result[,minor_strata] = as.character(result[,minor_strata][[1]])
   
   return(result)
 }
